@@ -105,10 +105,20 @@ To add a category, add products with a new `category` value and a navbar link.
 
 A GitHub Actions workflow deploys the app to GitHub Pages on every push to `main`. To set up your own copy, open **Settings > Pages** and set the source to **GitHub Actions**. Set `base` in the Vite config to your repository name. Check the **Actions** tab if a deployment fails.
 
-## Roadmap
+## What I learned
 
-- Tests for filter and sort functions
-- Backend and login
+- Splitting a UI into reusable React components
+- Managing state with hooks and sharing cart data through Context
+- Using URL parameters to keep search, filters, and sort after a refresh
+- Loading JSON data and handling loading, error, and empty states
+- Saving the cart in localStorage
+- Deploying a Vite app with GitHub Actions
+
+## What's next
+
+- Add tests for the filter and sort functions
+- Build a backend for product data
+- Add user login
 
 ## AI assistance
 
