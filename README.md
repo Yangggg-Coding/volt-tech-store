@@ -1,40 +1,33 @@
 # Volt Tech Store
 
-A responsive tech store front end built with React, JavaScript, and CSS. It starts with phones and covers computers, audio, gaming, smart home, and accessories. Products load from a local JSON file, so no backend is needed.
+A responsive tech store front end built with React, JavaScript, and CSS. Shop phones, computers, audio, gaming, smart home, and accessories. Products load from a local JSON file, so the app needs no backend.
 
-Portfolio project. Prices, ratings, and review counts are demo data.
+This is a portfolio project. Prices, ratings, and review counts are demo data.
+
+**Live demo:** https://yangggg-coding.github.io/tech-store/
 
 ![Volt homepage](./docs/screenshot-home.png)
 
-**Live demo:** https://yangggg-coding.github.io/Tech-Storee/
-
-## Deploying to GitHub Pages
-
-The GitHub Actions workflow deploys this Vite app to
-`https://yangggg-coding.github.io/Tech-Storee/` whenever changes are pushed to
-`main`. In the repository settings, open **Pages** and set the build and
-deployment source to **GitHub Actions**. The first deployment can take a few
-minutes; check the **Actions** tab if it fails.
-
 ## Features
 
-- [x] Two-row navbar with category links and a working search box
-- [x] Search by name, brand, category, or description, with a `Ctrl + K` shortcut
-- [x] Home sections: benefits bar, recommended products, trade-in calculator
-- [x] Shop page with sort (featured, price, rating, newest)
-- [x] Category filter in the URL, like `/shop?category=audio`
-- [x] Product detail with option picker, color swatches, and specs table
-- [x] Loading, error, and empty states
-- [x] Cart with quantity and totals, saved in localStorage
-- [x] Price and brand filters, wishlist page, mobile menu
+- Two-row navbar with category links
+- Search by name, brand, category, or description, with a `Ctrl + K` shortcut
+- Home page with a benefits bar, recommended products, and a trade-in calculator
+- Sort by featured, price, rating, or newest
+- Price, brand, and category filters
+- Shareable filter URLs, such as `/shop?category=audio`
+- Product pages with an option picker, color swatches, and a specs table
+- Cart with quantities and totals, saved in localStorage
+- Wishlist page and mobile menu
+- Loading, error, and empty states
 
 ## Tech stack
 
-React 19, JavaScript, plain CSS with variables, React Router, Lucide React, Font Awesome, Vite, ESLint, Prettier.
+React 19, JavaScript, CSS with variables, React Router, Lucide React, Font Awesome, Vite, ESLint, Prettier
 
 ## Getting started
 
-Needs Node.js 18 or newer.
+You need Node.js 20.19+ or 22.12+.
 
 ```bash
 git clone https://github.com/Yangggg-Coding/tech-store.git
@@ -43,7 +36,7 @@ npm install
 npm run dev
 ```
 
-Other scripts: `npm run build`, `npm run preview`, `npm run lint`.
+Other scripts: `npm run build`, `npm run preview`, `npm run lint`
 
 ## Project structure
 
@@ -73,7 +66,15 @@ src/
 | `/cart` | Cart |
 | `*` | Not found |
 
-Categories: `phones`, `computers`, `audio`, `gaming`, `smart-home`, `accessories`.
+Categories: `phones`, `computers`, `audio`, `gaming`, `smart-home`, `accessories`
+
+## How it works
+
+- `useProducts` fetches the JSON once and returns `products`, `loading`, and `error`.
+- `useSearchParams` keeps category, search, and sort in the URL. Links, refresh, and Back keep the same view.
+- `Shop` filters and sorts the products, then passes them to `ProductGrid`.
+- `ProductDetail` reads the id with `useParams` and finds the product.
+- CSS variables in `index.css` set colors and spacing.
 
 ## Data shape
 
@@ -98,59 +99,54 @@ Categories: `phones`, `computers`, `audio`, `gaming`, `smart-home`, `accessories
 }
 ```
 
-To add a category, add products with a new `category` value and a navbar link. The Shop page and specs table read each product's own fields, so they need no new code.
+To add a category, add products with a new `category` value and a navbar link.
 
-## How it works
+## Deployment
 
-- `useProducts` fetches the JSON once and returns `products`, `loading`, and `error`.
-- Category, search, and sort live in the URL with `useSearchParams`, so links, refresh, and Back keep the same view.
-- `Shop` filters by category and search text, sorts the result, then passes it to `ProductGrid`.
-- `ProductDetail` reads the id with `useParams` and finds the product.
-- Colors and spacing come from CSS variables in `index.css`.
+A GitHub Actions workflow deploys the app to GitHub Pages on every push to `main`. To set up your own copy, open **Settings > Pages** and set the source to **GitHub Actions**. Set `base` in the Vite config to your repository name. Check the **Actions** tab if a deployment fails.
 
-## AI as an assistant
+## What I learned
 
-I used an AI assistant (Claude by Anthropic) as a learning aid and pair programmer. I stayed in charge of the design, the code, and every decision.
+- Splitting a UI into reusable React components
+- Managing state with hooks and sharing cart data through Context
+- Using URL parameters to keep search, filters, and sort after a refresh
+- Loading JSON data and handling loading, error, and empty states
+- Saving the cart in localStorage
+- Deploying a Vite app with GitHub Actions
 
-**What the AI helped with**
+## What's next
 
-- Explaining React concepts: state, props, effects, routing, and custom hooks
-- Suggesting the folder structure and the build order
-- Drafting some components and CSS from my Figma design
-- Reviewing my code and explaining bugs
+- Add tests for the filter and sort functions
+- Build a backend for product data
+- Add user login
+
+## AI assistance
+
+I used Claude by Anthropic as a learning aid and pair programmer. I wrote most of the code. AI drafted some components and CSS from my Figma design, which I reviewed and tested.
+
+**AI helped with**
+
+- Explaining state, props, effects, routing, and custom hooks
+- Suggesting the folder structure and build order
+- Drafting some components and CSS
+- Reviewing code and explaining bugs
 - Finding sample product names, prices, and specs
 
-**What I did myself**
+**I handled**
 
-- Designed the layout in Figma and chose the sections
-- Wrote, ran, and tested the code in my own editor
-- Fixed errors and connected the pieces
-- Checked every change with `npm run lint` and by clicking through the app
+- The Figma design and page sections
+- Running and testing the code
+- Fixing errors and connecting the parts
+- Checking changes with `npm run lint` and manual testing
 
-**Rules I follow**
+## Data notice
 
-1. Ask for steps and hints first, not a full app.
-2. Read and understand every line before I keep it.
-3. Test each change, then commit small steps.
-4. Say so in the README when AI helped.
-
-**Data notice**
-
-Product prices, specs, and dates come from public coverage and may be out of date. Ratings, review counts, and two sale prices are invented for the demo. Brand and product names belong to their owners. This project is not affiliated with any brand.
-
-## Roadmap
-
-1. Cart with `CartContext` and localStorage
-2. Price and brand filters
-3. Wishlist page and mobile menu
-4. Tests for filter and sort functions
-5. Deploy to Vercel
-6. Backend and login
+Product prices, specs, and dates come from public coverage and might be out of date. Ratings, review counts, and two sale prices are invented for the demo. Brand and product names belong to their owners. This project has no affiliation with any brand.
 
 ## Author
 
-Heang Hongyang. GitHub: [Yangggg-Coding](https://github.com/Yangggg-Coding)
+Heang Hongyang, [GitHub](https://github.com/Yangggg-Coding)
 
 ## License
 
-MIT. Add a `LICENSE` file before you publish.
+MIT
