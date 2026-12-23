@@ -4,7 +4,7 @@ A responsive tech store front end built with React, JavaScript, and CSS. Shop ph
 
 This is a portfolio project. Prices, ratings, and review counts are demo data.
 
-**Live demo:** https://yangggg-coding.github.io/tech-store/
+**Live demo:** https://yangggg-coding.github.io/volt-tech-store/
 
 ![Volt homepage](./docs/screenshot-home.png)
 
@@ -30,8 +30,8 @@ React 19, JavaScript, CSS with variables, React Router, Lucide React, Font Aweso
 You need Node.js 20.19+ or 22.12+.
 
 ```bash
-git clone https://github.com/Yangggg-Coding/tech-store.git
-cd tech-store
+git clone https://github.com/Yangggg-Coding/volt-tech-store.git
+cd volt-tech-store
 npm install
 npm run dev
 ```
